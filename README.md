@@ -4,6 +4,25 @@ A project-agnostic workspace for multiple independent Git repositories.
 
 This root contains no project code, no setup script, and no assumptions about languages, frameworks, services, or commands. Each repository is cloned into its own top-level directory and remains an independent Git repo.
 
+## Table of contents
+
+- [Magic word: “set me up”](#magic-word-set-me-up)
+- [Agent standard](#agent-standard)
+  - [Using pstack](#using-pstack)
+- [Root files](#root-files)
+- [Adding repositories](#adding-repositories)
+- [Running and developing](#running-and-developing)
+- [Future development](#future-development)
+  - [Daily loop](#daily-loop)
+  - [Cross-repository changes](#cross-repository-changes)
+  - [Adding or removing a repository](#adding-or-removing-a-repository)
+  - [Updating dependencies](#updating-dependencies)
+  - [Reusing this workspace](#reusing-this-workspace)
+- [Deployment](#deployment)
+- [Rules](#rules)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
+
 ## Magic word: “set me up”
 
 Say **“set me up”** to your coding agent.
