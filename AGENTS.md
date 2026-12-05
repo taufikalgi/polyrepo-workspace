@@ -28,7 +28,7 @@ If a repository has no setup instructions, say so and ask the user how to procee
 
 ## Rules
 
-- The root only contains `README.md`, `AGENTS.md`, `.gitignore`, and `LICENSE`.
+- The root only contains `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
 - Keep commits small and focused. Do not mix unrelated changes or repositories.
 - Keep the root project-agnostic. Never add repository names, stack names, ports, service names, setup commands, or project-specific notes.
 - Never add project code, environment files, scripts, configuration, migrations, or deployment manifests here.

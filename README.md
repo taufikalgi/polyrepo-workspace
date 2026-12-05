@@ -19,6 +19,7 @@ This root contains no project code, no setup script, and no assumptions about la
   - [Updating dependencies](#updating-dependencies)
   - [Reusing this workspace](#reusing-this-workspace)
 - [Deployment](#deployment)
+  - [Deployment runbook](./DEPLOYMENT.md)
 - [Rules](#rules)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
@@ -76,7 +77,7 @@ Each repository's own `AGENTS.md` still owns its stack, setup, tests, and deploy
 
 ## Root files
 
-Only four files are tracked:
+Only five files are tracked:
 
 | File | Purpose |
 |---|---|
@@ -84,6 +85,7 @@ Only four files are tracked:
 | `AGENTS.md` | Agent instructions, including the “set me up” checklist. |
 | `.gitignore` | Ignores cloned repositories and local files. |
 | `LICENSE` | MIT license. |
+| `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
 
 ## Adding repositories
 
@@ -136,17 +138,19 @@ Each repository owns its lockfile, dependency upgrades, and tests.
 
 This root is already project-agnostic. To reuse it, copy it as a template. There are no project-specific values to replace.
 
-Keep the root to these four files unless the user explicitly asks for more.
+Keep the root to these five files unless the user explicitly asks for more.
 
 ## Deployment
 
 Each repository deploys independently with its own pipeline, environment, secrets, and release process. The root never deploys.
 
+See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, image promotion, migrations, health checks, rollback, backups, and first-deploy checklist.
+
 ## Rules
 
 - Keep the root project-agnostic: no repository names, stack names, ports, service names, or setup commands.
 - Do not add project code, environment files, scripts, configuration, or deployment manifests to the root.
-- The root contains only this guide, `AGENTS.md`, and `.gitignore`.
+- The root contains only this guide, `AGENTS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
 - Do not commit cloned repositories or local files.
 
 ## Troubleshooting
