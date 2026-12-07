@@ -238,7 +238,7 @@ Each repository owns:
 - its health endpoint;
 - its deployment documentation.
 
-The workspace root owns only the shared runbook and development instructions. It never deploys the product and never stores runtime secrets.
+The workspace repository (`readme/`) owns only the shared runbook and development instructions. It never deploys the product and never stores runtime secrets.
 
 ## Before the first deployment
 

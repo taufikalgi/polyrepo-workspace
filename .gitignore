@@ -1,6 +1,3 @@
-# Ignore cloned repositories and local directories at the top level.
-/*/
-
 # Local files and OS noise
 .env
 .env.*
