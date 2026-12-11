@@ -27,12 +27,13 @@ When the user says **“set me up”**, follow this checklist. It works from the
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
    - Check the project baseline in `CONVENTIONS.md` and report missing items.
    - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless the user asks.
+   - Run `doctor.sh` or `doctor.ps1` from `readme/` and include every MISSING or OUTDATED result in the report.
 7. If the user asks for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise leave the edits uncommitted.
 8. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
 9. Check that the pstack mode is available in the current harness. If it is not, report the install command from `README.md` and stop that part.
 10. If a step requires the user's action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell the user exactly what is needed.
 11. Do not run project commands from `readme/` or the workspace root.
-12. Report back per repository: what was set up, the evidence path or link, which integration edits were made and which are still missing, what still needs the user, and how to run it.
+12. Report back per repository: what was set up, the evidence path or link, which integration edits were made and which are still missing, the doctor result, what still needs the user, and how to run it.
 
 If a project repository has no setup instructions, say so and ask the user how to proceed.
 
@@ -58,7 +59,7 @@ If a project repository has no setup instructions, say so and ask the user how t
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Read a project repository's own docs before changing it.
 - Do not add project repositories or local files to this repository.
-- Keep `setup.sh` and `setup.ps1` behavior in sync. Keep dependencies workspace-level and optional.
+- Keep `setup.sh`, `setup.ps1`, `doctor.sh`, and `doctor.ps1` behavior in sync. Keep dependencies workspace-level and optional.
 
 ## Adding or removing project repositories
 
@@ -70,7 +71,7 @@ If a project repository has no setup instructions, say so and ask the user how t
 
 - Follow the workflow documented in `README.md` and `CONVENTIONS.md`.
 - Update `README.md`, `AGENTS.md`, and `CONVENTIONS.md` together when the file set or the rules change.
-- Update the setup scripts when a baseline item or audit field changes.
+- Update the setup and doctor scripts when a baseline item or audit field changes.
 - Follow each project repository's own `AGENTS.md` for architecture, tests, and deployment.
 - Keep cross-repository contract changes in the owning repositories, in the order their docs specify.
 - Do not put cross-repository assumptions in this repository.

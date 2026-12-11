@@ -34,7 +34,7 @@ To adopt the standard in an existing project, say "set me up" in the workspace. 
 
 ## Setup tooling
 
-The workspace guide provides optional setup scripts. They list and clone repositories, audit the project baseline, and report missing tools. They do not run project commands, edit project files, or change host settings.
+The workspace guide provides optional setup scripts and a doctor. The setup scripts list and clone repositories and report the project baseline. The doctor checks the guide, tools, screenshot helper, and every project, prints OK, MISSING, OUTDATED, or WARN, and gives a fix. The doctor is read-only.
 
 Scripts stay workspace-level and stack-agnostic. They must work on Linux, macOS, and Windows PowerShell. Keep the shell and PowerShell behavior in sync. Project setup stays in the project repository.
 
@@ -160,6 +160,6 @@ A change is done when all of these are true:
 - Open a pull request in this repository. The same branch, commit, and review rules apply.
 - A wording fix gets a patch tag. A new rule or required file gets a minor tag. A rule that breaks existing project practice gets a major tag and an issue before the pull request.
 - Update `README.md` and `AGENTS.md` in the same pull request when the file set or the rules change.
-- Update the setup scripts when a baseline item or audit field changes.
+- Update the setup and doctor scripts when a baseline item or audit field changes.
 - Keep this file project-agnostic. Do not add repository names, stack names, ports, service names, secrets, or local paths.
 - Announce a breaking convention change to every developer before it merges.

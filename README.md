@@ -9,6 +9,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 - [Workspace layout](#workspace-layout)
 - [Create a workspace](#create-a-workspace)
 - [Setup scripts](#setup-scripts)
+  - [Check your setup](#check-your-setup)
 - [Magic word: “set me up”](#magic-word-set-me-up)
 - [Agent standard](#agent-standard)
   - [Using pstack](#using-pstack)
@@ -112,6 +113,24 @@ npm run screenshot -- <url> <output.png>
 
 The script writes the file and prints its path. Use the project's own capture command when it has one.
 
+### Check your setup
+
+Run the doctor from `readme/`:
+
+```bash
+./doctor.sh
+```
+
+```powershell
+.\doctor.ps1
+```
+
+The doctor checks the guide, tools, screenshot helper, and every project. It prints each check as `[OK]`, `[MISSING]`, `[OUTDATED]`, or `[WARN]`, with a fix for anything that is not OK. It does not change the working tree. It exits 1 when a required check fails, so it can run in CI.
+
+Add `--fetch` (`-Fetch`) to refresh remote-tracking branches before the outdated check. Otherwise the doctor uses the last fetch.
+
+Optional checks, such as the screenshot helper, do not fail the command. Manual checks for host settings and pstack are listed at the end.
+
 ## Magic word: “set me up”
 
 Say **“set me up”** to your coding agent. It works from the workspace folder or from inside `readme/`.
@@ -130,6 +149,7 @@ This is the instruction it must follow, not a script:
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
    - Check the project baseline in `CONVENTIONS.md` and report missing items.
    - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless asked.
+   - Run `doctor.sh` or `doctor.ps1` from `readme/` and include every MISSING or OUTDATED result in the report.
 7. If you ask for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise leave the edits uncommitted.
 8. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
 9. Check that the pstack mode is available in the current harness. If it is not, report the install command from the [Agent standard](#agent-standard) section and stop that part.
@@ -139,6 +159,7 @@ This is the instruction it must follow, not a script:
     - what was set up;
     - the evidence path or link;
     - which integration edits were made and which are still missing;
+    - which doctor checks are still MISSING or OUTDATED;
     - what still needs your action, such as accounts, secrets, hardware, external services, or host settings;
     - how to run each repository.
 
@@ -183,7 +204,7 @@ Each project repository's own `AGENTS.md` still owns its stack, setup, tests, an
 
 A project follows these rules unless its own `AGENTS.md` records a deviation and the reason. Project repositories link to `CONVENTIONS.md`; they do not copy it.
 
-Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The setup scripts handle repository selection and the baseline audit. The checklist reports host settings and missing facts that need your action.
+Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The setup scripts handle repository selection and the baseline audit. The doctor verifies the result and prints a fix for each gap. The checklist reports host settings and missing facts that need your action.
 
 ## Repository files
 
@@ -199,6 +220,8 @@ The guide tracks these files:
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
 | `setup.sh` | Setup helper for Linux and macOS. |
 | `setup.ps1` | Setup helper for Windows PowerShell. |
+| `doctor.sh` | Setup check for Linux and macOS. |
+| `doctor.ps1` | Setup check for Windows PowerShell. |
 | `package.json` | Optional screenshot helper metadata. |
 | `package-lock.json` | Pinned screenshot helper dependency. |
 | `scripts/screenshot.mjs` | Optional Playwright screenshot command. |
@@ -277,7 +300,7 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 - The workspace folder is not a Git repository. Never run `git init` there.
 - `readme/` is the workspace guide repository. Keep it project-agnostic: no repository names, stack names, ports, service names, or project setup commands.
 - `readme/` contains only the guide files and setup tools listed in [Repository files](#repository-files).
-- Setup scripts stay workspace-level. They may clone and audit repositories, but they must not run project commands or edit project files.
+- Setup and doctor scripts stay workspace-level. They may clone and audit repositories, but they must not run project commands or edit project files.
 - Do not add project code, environment files, migrations, or deployment manifests to `readme/`.
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Do not add project repositories or local files to `readme/`.
@@ -295,6 +318,8 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 **An agent treats `readme/` as a project.** Point it to the workspace layout: `readme/` holds the guide only.
 
 **A project is missing the workspace standard.** Say “set me up” again. The agent adds the link, reports the fields it cannot document, and lists the host settings that still need action.
+
+**A setup check fails.** Run `doctor.sh` or `doctor.ps1` from `readme/`. Each MISSING or OUTDATED item prints a fix. Re-run the doctor after the fix.
 
 **A project has no way to capture a screenshot.** Use the project's browser test tool, the workspace `npm run screenshot` command, or the browser tool in your agent harness. If none works, report the gap and propose the tool in that project. Keep project-specific dependencies in that project.
 
