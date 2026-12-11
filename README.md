@@ -11,6 +11,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 - [Magic word: “set me up”](#magic-word-set-me-up)
 - [Agent standard](#agent-standard)
   - [Using pstack](#using-pstack)
+- [Workspace conventions](#workspace-conventions)
 - [Repository files](#repository-files)
 - [Adding repositories](#adding-repositories)
 - [Running and developing](#running-and-developing)
@@ -38,7 +39,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 | Path | Git repository | Purpose |
 |---|---|---|
 | `<workspace>/` | No | Plain folder that only groups the repositories. Never run `git init` here. |
-| `<workspace>/readme/` | Yes | This guide, agent instructions, license, and shared deployment runbook. |
+| `<workspace>/readme/` | Yes | This guide, agent instructions, shared conventions, license, and shared deployment runbook. |
 | `<workspace>/<project>/` | Yes | A project repository with its own docs, stack, and commands. |
 
 ## Create a workspace
@@ -65,26 +66,37 @@ If a repository is private, authenticate with its host first.
 
 ## Magic word: “set me up”
 
-Say **“set me up”** to your coding agent.
+Say **“set me up”** to your coding agent. It works from the workspace folder or from inside `readme/`.
 
 This is the instruction it must follow, not a script:
 
-1. Treat `readme/` as the workspace guide repository, not a project.
-2. List the other top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs.
-3. If no project repositories are present, ask you for the repository URLs. It must not invent them.
-4. For each project repository, read its `README.md`, `AGENTS.md`, and any setup docs.
-5. Follow that repository's own setup requirements in the order its docs specify.
-6. Not assume a language, framework, package manager, service, port, or command that the repository does not document.
-7. If a step requires your action (accounts, secrets, hardware, external services, payments), stop and tell you exactly what is needed.
-8. Do not run project commands from `readme/` or the workspace root.
-9. Report back per repository with:
-   - what was set up;
-   - what still needs your action, such as accounts, secrets, hardware, or external services;
-   - how to run each repository.
+1. Treat `readme/` as the workspace guide repository, not a project. If the current directory is `readme/` or inside it, use the directory that contains `readme/` as the workspace folder.
+2. List the top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs. Ask you which repositories to set up. Accept one repository, a list, or a mix of existing directories and new repository URLs. Include an "all existing" option. If you already named repositories, use that list. Clone new repositories beside `readme/`, never inside it. Do not invent repository names or URLs.
+3. For each selected repository, read its `README.md`, `AGENTS.md`, and any setup documentation.
+4. Follow that repository's own setup requirements in the order its docs specify. Do not assume a language, framework, package manager, service, port, or command that the repository does not document.
+5. Capture evidence after setup. For a UI, take a screenshot of the running app. For an API or CLI, capture the command or request and its output. Follow the Evidence section in `CONVENTIONS.md`. Save the evidence outside `readme/` and outside the project's tracked files unless the project documents an evidence path. Include the path or link in the report.
+6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
+   - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
+   - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
+   - Record every deviation from the standard, or state that there are none.
+   - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
+   - Check the project baseline in `CONVENTIONS.md` and report missing items.
+   - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless asked.
+7. If you ask for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise leave the edits uncommitted.
+8. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
+9. Check that the pstack mode is available in the current harness. If it is not, report the install command from the [Agent standard](#agent-standard) section and stop that part.
+10. If a step requires your action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell you exactly what is needed.
+11. Do not run project commands from `readme/` or the workspace root.
+12. Report back per repository with:
+    - what was set up;
+    - the evidence path or link;
+    - which integration edits were made and which are still missing;
+    - what still needs your action, such as accounts, secrets, hardware, external services, or host settings;
+    - how to run each repository.
 
-There is no workspace setup script. Setup belongs to each project repository.
+There is no workspace setup script. Setup belongs to each project repository, and the agent performs the integration from this checklist.
 
-If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md` and follow its setup section.
+If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md`, follow its setup section, capture evidence, and add the link and fields required by `CONVENTIONS.md`.
 
 ## Agent standard
 
@@ -117,14 +129,23 @@ Users do not need to learn every skill. Install it once, run setup once, then st
 
 Each project repository's own `AGENTS.md` still owns its stack, setup, tests, and deployment requirements.
 
+## Workspace conventions
+
+[`CONVENTIONS.md`](./CONVENTIONS.md) defines the default process for every project in the workspace. It covers issues, branches, commits, pull requests, review, quality gates, releases, cross-repository changes, and agent skills.
+
+A project follows these rules unless its own `AGENTS.md` records a deviation and the reason. Project repositories link to `CONVENTIONS.md`; they do not copy it.
+
+Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The checklist reports host settings and missing facts that need your action.
+
 ## Repository files
 
-Only five files are tracked in `readme/`:
+Only six files are tracked in `readme/`:
 
 | File | Purpose |
 |---|---|
 | `README.md` | This guide. |
 | `AGENTS.md` | Agent instructions, including the “set me up” checklist. |
+| `CONVENTIONS.md` | Shared development process for every project. |
 | `.gitignore` | Ignores local files and OS noise. |
 | `LICENSE` | MIT license. |
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
@@ -158,14 +179,14 @@ Do not run project commands from the workspace root or from `readme/`.
 
 1. Pick the repository that owns the change.
 2. Read that repository's `README.md` and `AGENTS.md`.
-3. Create a branch inside that repository.
+3. Create a branch inside that repository following [`CONVENTIONS.md`](./CONVENTIONS.md).
 4. Develop, run, and test from that repository.
-5. Commit and push that repository independently.
+5. Commit, push, and open a pull request in that repository following the same conventions.
 
 ### Cross-repository changes
 
-- Follow the contracts and documentation owned by the repositories.
-- Update the owning repository first, then its dependents, in the order their docs specify.
+- Follow [`CONVENTIONS.md`](./CONVENTIONS.md) for the rollout order and compatibility rules.
+- The owning repository defines the contract and its documentation.
 - Do not add cross-repository assumptions to `readme/`.
 
 ### Adding or removing a repository
@@ -188,7 +209,7 @@ cd <workspace>
 git clone <workspace-repository-url> readme
 ```
 
-There are no project-specific values to replace. Keep `readme/` to these five files unless the user explicitly asks for more.
+There are no project-specific values to replace. Keep `readme/` to these six files unless the user explicitly asks for more.
 
 ## Deployment
 
@@ -200,7 +221,7 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 
 - The workspace folder is not a Git repository. Never run `git init` there.
 - `readme/` is the workspace guide repository. Keep it project-agnostic: no repository names, stack names, ports, service names, or setup commands.
-- `readme/` contains only this guide, `AGENTS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
+- `readme/` contains only this guide, `AGENTS.md`, `CONVENTIONS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
 - Do not add project code, environment files, scripts, configuration, or deployment manifests to `readme/`.
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Do not add project repositories or local files to `readme/`.
@@ -216,6 +237,10 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 **An agent invents commands or services.** Stop it and require it to follow the repository's own documentation.
 
 **An agent treats `readme/` as a project.** Point it to the workspace layout: `readme/` holds the guide only.
+
+**A project is missing the workspace standard.** Say “set me up” again. The agent adds the link, reports the fields it cannot document, and lists the host settings that still need action.
+
+**A project has no way to capture a screenshot.** Use the project's browser test tool or the browser tool in your agent harness. If neither exists, report the gap and propose the dependency in that project. Do not add it to `readme/`.
 
 ## License
 
