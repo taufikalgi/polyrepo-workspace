@@ -73,19 +73,28 @@ This is the instruction it must follow, not a script:
 1. Treat `readme/` as the workspace guide repository, not a project.
 2. List the other top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs.
 3. If no project repositories are present, ask you for the repository URLs. It must not invent them.
-4. For each project repository, read its `README.md`, `AGENTS.md`, and any setup docs.
-5. Follow that repository's own setup requirements in the order its docs specify.
-6. Not assume a language, framework, package manager, service, port, or command that the repository does not document.
-7. If a step requires your action (accounts, secrets, hardware, external services, payments), stop and tell you exactly what is needed.
-8. Do not run project commands from `readme/` or the workspace root.
-9. Report back per repository with:
-   - what was set up;
-   - what still needs your action, such as accounts, secrets, hardware, or external services;
-   - how to run each repository.
+4. For each project repository, read its `README.md`, `AGENTS.md`, and any setup documentation.
+5. Follow that repository's own setup requirements in the order its docs specify. Do not assume a language, framework, package manager, service, port, or command that the repository does not document.
+6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
+   - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
+   - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
+   - Record every deviation from the standard, or state that there are none.
+   - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
+   - Check the project baseline in `CONVENTIONS.md` and report missing files.
+   - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless asked.
+7. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
+8. Check that the pstack mode is available in the current harness. If it is not, report the install command from the [Agent standard](#agent-standard) section and stop that part.
+9. If a step requires your action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell you exactly what is needed.
+10. Do not run project commands from `readme/` or the workspace root.
+11. Report back per repository with:
+    - what was set up;
+    - which integration edits were made and which are still missing;
+    - what still needs your action, such as accounts, secrets, hardware, external services, or host settings;
+    - how to run each repository.
 
-There is no workspace setup script. Setup belongs to each project repository.
+There is no workspace setup script. Setup belongs to each project repository, and the agent performs the integration from this checklist.
 
-If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md` and follow its setup section.
+If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md`, follow its setup section, and add the link and fields required by `CONVENTIONS.md`.
 
 ## Agent standard
 
@@ -123,6 +132,8 @@ Each project repository's own `AGENTS.md` still owns its stack, setup, tests, an
 [`CONVENTIONS.md`](./CONVENTIONS.md) defines the default process for every project in the workspace. It covers issues, branches, commits, pull requests, review, quality gates, releases, cross-repository changes, and agent skills.
 
 A project follows these rules unless its own `AGENTS.md` records a deviation and the reason. Project repositories link to `CONVENTIONS.md`; they do not copy it.
+
+Say **“set me up”** to integrate the link, the project fields, and the baseline check in each project. The checklist reports host settings and missing facts that need your action.
 
 ## Repository files
 
@@ -224,6 +235,8 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 **An agent invents commands or services.** Stop it and require it to follow the repository's own documentation.
 
 **An agent treats `readme/` as a project.** Point it to the workspace layout: `readme/` holds the guide only.
+
+**A project is missing the workspace standard.** Say “set me up” again. The agent adds the link, reports the fields it cannot document, and lists the host settings that still need action.
 
 ## License
 

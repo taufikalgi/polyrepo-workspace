@@ -30,7 +30,7 @@ Settings on the repository host:
 
 A solo project can merge without approval. It still opens a pull request and waits for CI.
 
-To adopt the standard in an existing project, add the missing files, protect `main`, and record any rule the project cannot follow in `AGENTS.md`.
+To adopt the standard in an existing project, say "set me up" in the workspace. The agent links this file from the project `AGENTS.md`, adds the fields the repository documents, checks the baseline, and reports host settings that need your action. If you work without an agent, add the missing files, protect `main`, and record any rule the project cannot follow in `AGENTS.md`.
 
 ## Issues
 
