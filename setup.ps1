@@ -111,7 +111,7 @@ function Invoke-Clone {
 
     if ([string]::IsNullOrWhiteSpace($Url)) { return }
 
-    $trimmed = $Url.Trim().TrimEnd('/', '\')
+    $trimmed = $Url.Trim().TrimEnd([char[]]'/\')
     $name = ($trimmed -split '[/\\]')[-1]
     if ($name -like '*.git') {
         $name = $name.Substring(0, $name.Length - 4)
