@@ -50,14 +50,15 @@ If a project repository has no setup instructions, say so and ask the user how t
 ## Rules
 
 - The workspace folder is not a Git repository. Do not run `git init` there.
-- This repository (`readme/`) only contains `README.md`, `AGENTS.md`, `CONVENTIONS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
+- This repository (`readme/`) contains only the guide files and setup tools listed in `README.md`.
 - Keep commits small and focused. Do not mix unrelated changes or repositories.
-- Keep this repository project-agnostic. Never add repository names, stack names, ports, service names, setup commands, or project-specific notes.
-- Never add project code, environment files, scripts, configuration, migrations, or deployment manifests to this repository.
+- Keep this repository project-agnostic. Never add repository names, stack names, ports, service names, project setup commands, or project-specific notes.
+- Setup scripts stay workspace-level. They may clone and audit repositories, but they must not run project commands or edit project files.
+- Do not add project code, environment files, migrations, or deployment manifests to this repository.
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Read a project repository's own docs before changing it.
 - Do not add project repositories or local files to this repository.
-- Do not add a workspace setup script unless the user explicitly asks for one.
+- Keep `setup.sh` and `setup.ps1` behavior in sync. Keep dependencies workspace-level and optional.
 
 ## Adding or removing project repositories
 
@@ -69,6 +70,7 @@ If a project repository has no setup instructions, say so and ask the user how t
 
 - Follow the workflow documented in `README.md` and `CONVENTIONS.md`.
 - Update `README.md`, `AGENTS.md`, and `CONVENTIONS.md` together when the file set or the rules change.
+- Update the setup scripts when a baseline item or audit field changes.
 - Follow each project repository's own `AGENTS.md` for architecture, tests, and deployment.
 - Keep cross-repository contract changes in the owning repositories, in the order their docs specify.
 - Do not put cross-repository assumptions in this repository.

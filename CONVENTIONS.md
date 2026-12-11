@@ -32,6 +32,12 @@ A solo project can merge without approval. It still opens a pull request and wai
 
 To adopt the standard in an existing project, say "set me up" in the workspace. The agent links this file from the project `AGENTS.md`, adds the fields the repository documents, checks the baseline, and reports host settings that need your action. If you work without an agent, add the missing files, protect `main`, and record any rule the project cannot follow in `AGENTS.md`.
 
+## Setup tooling
+
+The workspace guide provides optional setup scripts. They list and clone repositories, audit the project baseline, and report missing tools. They do not run project commands, edit project files, or change host settings.
+
+Scripts stay workspace-level and stack-agnostic. They must work on Linux, macOS, and Windows PowerShell. Keep the shell and PowerShell behavior in sync. Project setup stays in the project repository.
+
 ## Issues
 
 - Open an issue before non-trivial work. A typo, a dependency bump, or a one-line fix can skip the issue.
@@ -96,7 +102,7 @@ Use Conventional Commits 1.0.0.
 - Store evidence where the project documents it. Prefer a CI artifact or a hosted link over a committed binary.
 - If the project has no evidence workflow, leave the file in place and tell the user how to attach it to the pull request.
 - When no evidence surface exists, say so in the pull request.
-- The project owns its capture tool. If it has none, use the browser tool in the agent harness. If neither exists, report the gap and propose the tool in the project repository. Get approval before adding a dependency. Do not add capture dependencies to this workspace guide.
+- The project owns its capture tool. If it has none, use the workspace `npm run screenshot` command or the browser tool in the agent harness. If none works, report the gap and propose the tool in the project repository. Keep project-specific capture dependencies in the project.
 
 ## Quality gates
 
@@ -154,5 +160,6 @@ A change is done when all of these are true:
 - Open a pull request in this repository. The same branch, commit, and review rules apply.
 - A wording fix gets a patch tag. A new rule or required file gets a minor tag. A rule that breaks existing project practice gets a major tag and an issue before the pull request.
 - Update `README.md` and `AGENTS.md` in the same pull request when the file set or the rules change.
+- Update the setup scripts when a baseline item or audit field changes.
 - Keep this file project-agnostic. Do not add repository names, stack names, ports, service names, secrets, or local paths.
 - Announce a breaking convention change to every developer before it merges.

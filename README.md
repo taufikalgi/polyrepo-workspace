@@ -8,6 +8,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 
 - [Workspace layout](#workspace-layout)
 - [Create a workspace](#create-a-workspace)
+- [Setup scripts](#setup-scripts)
 - [Magic word: “set me up”](#magic-word-set-me-up)
 - [Agent standard](#agent-standard)
   - [Using pstack](#using-pstack)
@@ -39,7 +40,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 | Path | Git repository | Purpose |
 |---|---|---|
 | `<workspace>/` | No | Plain folder that only groups the repositories. Never run `git init` here. |
-| `<workspace>/readme/` | Yes | This guide, agent instructions, shared conventions, license, and shared deployment runbook. |
+| `<workspace>/readme/` | Yes | This guide, agent instructions, shared conventions, setup tools, license, and shared deployment runbook. |
 | `<workspace>/<project>/` | Yes | A project repository with its own docs, stack, and commands. |
 
 ## Create a workspace
@@ -64,6 +65,53 @@ Start your coding agent from the workspace folder. If it does not load nested in
 
 If a repository is private, authenticate with its host first.
 
+## Setup scripts
+
+Two optional scripts handle repository discovery, cloning, and the baseline audit from a terminal. They do not replace the [magic word](#magic-word-set-me-up) checklist.
+
+Linux and macOS:
+
+```bash
+cd readme
+./setup.sh
+```
+
+Windows PowerShell:
+
+```powershell
+cd readme
+.\setup.ps1
+```
+
+Both scripts:
+
+- list the project repositories beside `readme/`;
+- ask for repository URLs and clone new ones beside `readme/`;
+- print an audit of each repository;
+- report missing tools.
+
+The scripts do not run project setup commands and do not edit project files. The agent still reads each project's docs and follows the magic word checklist.
+
+Pass repository URLs to skip the prompt:
+
+```bash
+./setup.sh <repository-url> [<repository-url> ...]
+```
+
+```powershell
+.\setup.ps1 <repository-url> [<repository-url> ...]
+```
+
+Add `--with-screenshot` (`-WithScreenshot` in PowerShell) to install the optional screenshot helper. It needs Node 20 or later and npm, and downloads Chromium. If you install the helper separately, run `npm ci` and `npx playwright install chromium` in `readme/` first.
+
+Capture a screenshot:
+
+```bash
+npm run screenshot -- <url> <output.png>
+```
+
+The script writes the file and prints its path. Use the project's own capture command when it has one.
+
 ## Magic word: “set me up”
 
 Say **“set me up”** to your coding agent. It works from the workspace folder or from inside `readme/`.
@@ -74,7 +122,7 @@ This is the instruction it must follow, not a script:
 2. List the top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs. Ask you which repositories to set up. Accept one repository, a list, or a mix of existing directories and new repository URLs. Include an "all existing" option. If you already named repositories, use that list. Clone new repositories beside `readme/`, never inside it. Do not invent repository names or URLs.
 3. For each selected repository, read its `README.md`, `AGENTS.md`, and any setup documentation.
 4. Follow that repository's own setup requirements in the order its docs specify. Do not assume a language, framework, package manager, service, port, or command that the repository does not document.
-5. Capture evidence after setup. For a UI, take a screenshot of the running app. For an API or CLI, capture the command or request and its output. Follow the Evidence section in `CONVENTIONS.md`. Save the evidence outside `readme/` and outside the project's tracked files unless the project documents an evidence path. Include the path or link in the report.
+5. Capture evidence after setup. For a UI, take a screenshot of the running app using the project's capture command, the workspace `npm run screenshot` command, or the browser tool in the agent harness. For an API or CLI, capture the command or request and its output. Follow the Evidence section in `CONVENTIONS.md`. Save the evidence outside `readme/` and outside the project's tracked files unless the project documents an evidence path. Include the path or link in the report.
 6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
    - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
    - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
@@ -135,20 +183,27 @@ Each project repository's own `AGENTS.md` still owns its stack, setup, tests, an
 
 A project follows these rules unless its own `AGENTS.md` records a deviation and the reason. Project repositories link to `CONVENTIONS.md`; they do not copy it.
 
-Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The checklist reports host settings and missing facts that need your action.
+Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The setup scripts handle repository selection and the baseline audit. The checklist reports host settings and missing facts that need your action.
 
 ## Repository files
 
-Only six files are tracked in `readme/`:
+The guide tracks these files:
 
 | File | Purpose |
 |---|---|
 | `README.md` | This guide. |
 | `AGENTS.md` | Agent instructions, including the “set me up” checklist. |
 | `CONVENTIONS.md` | Shared development process for every project. |
-| `.gitignore` | Ignores local files and OS noise. |
+| `.gitignore` | Ignores local files, OS noise, and Node tooling. |
 | `LICENSE` | MIT license. |
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
+| `setup.sh` | Setup helper for Linux and macOS. |
+| `setup.ps1` | Setup helper for Windows PowerShell. |
+| `package.json` | Optional screenshot helper metadata. |
+| `package-lock.json` | Pinned screenshot helper dependency. |
+| `scripts/screenshot.mjs` | Optional Playwright screenshot command. |
+
+`node_modules/` is local and ignored.
 
 ## Adding repositories
 
@@ -209,7 +264,7 @@ cd <workspace>
 git clone <workspace-repository-url> readme
 ```
 
-There are no project-specific values to replace. Keep `readme/` to these six files unless the user explicitly asks for more.
+There are no project-specific values to replace. Keep the tracked files to the guide and setup tools listed in [Repository files](#repository-files) unless the user explicitly asks for more.
 
 ## Deployment
 
@@ -220,9 +275,10 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 ## Rules
 
 - The workspace folder is not a Git repository. Never run `git init` there.
-- `readme/` is the workspace guide repository. Keep it project-agnostic: no repository names, stack names, ports, service names, or setup commands.
-- `readme/` contains only this guide, `AGENTS.md`, `CONVENTIONS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
-- Do not add project code, environment files, scripts, configuration, or deployment manifests to `readme/`.
+- `readme/` is the workspace guide repository. Keep it project-agnostic: no repository names, stack names, ports, service names, or project setup commands.
+- `readme/` contains only the guide files and setup tools listed in [Repository files](#repository-files).
+- Setup scripts stay workspace-level. They may clone and audit repositories, but they must not run project commands or edit project files.
+- Do not add project code, environment files, migrations, or deployment manifests to `readme/`.
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Do not add project repositories or local files to `readme/`.
 
@@ -240,7 +296,7 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 
 **A project is missing the workspace standard.** Say “set me up” again. The agent adds the link, reports the fields it cannot document, and lists the host settings that still need action.
 
-**A project has no way to capture a screenshot.** Use the project's browser test tool or the browser tool in your agent harness. If neither exists, report the gap and propose the dependency in that project. Do not add it to `readme/`.
+**A project has no way to capture a screenshot.** Use the project's browser test tool, the workspace `npm run screenshot` command, or the browser tool in your agent harness. If none works, report the gap and propose the tool in that project. Keep project-specific dependencies in that project.
 
 ## License
 
