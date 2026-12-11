@@ -79,7 +79,7 @@ Use Conventional Commits 1.0.0.
 - Keep each pull request small enough for one review. Split a large change into a stack of pull requests. When one pull request must be larger, explain why in the description.
 - Open a draft only for early feedback. Mark it ready when CI passes and you have reviewed your own diff.
 - The description answers why the change exists, what changed, what is out of scope, how you verified it, and what can break. Use the project template, or these headings: `Why`, `What changed`, `Scope`, `Verification`, `Blast Radius`.
-- Include a screenshot or recording for a user-facing change.
+- Include evidence from the [Evidence](#evidence) section for a user-facing, API, or CLI change.
 - Link the issue.
 - At least one approval is required. The author merges. Do not approve your own pull request.
 - Reviewers check behavior, tests, security, data safety, and rollback. Leave formatting to the formatter.
@@ -87,6 +87,16 @@ Use Conventional Commits 1.0.0.
 - Address review with new commits. Do not force-push while review is open unless the reviewer agrees.
 - Review within one working day, or say when you can.
 - Merge with squash. Delete the branch. Keep `main` linear.
+
+## Evidence
+
+- A user-facing change includes a screenshot or recording in the pull request.
+- An API or CLI change includes the command or request and its output.
+- Evidence shows the changed behavior, not only that the service started.
+- Store evidence where the project documents it. Prefer a CI artifact or a hosted link over a committed binary.
+- If the project has no evidence workflow, leave the file in place and tell the user how to attach it to the pull request.
+- When no evidence surface exists, say so in the pull request.
+- The project owns its capture tool. If it has none, use the browser tool in the agent harness. If neither exists, report the gap and propose the tool in the project repository. Get approval before adding a dependency. Do not add capture dependencies to this workspace guide.
 
 ## Quality gates
 

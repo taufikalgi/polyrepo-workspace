@@ -13,25 +13,26 @@ This repository (`readme/`) is the workspace guide, not a project. The workspace
 
 ## Magic word
 
-When the user says **“set me up”**, follow this checklist:
+When the user says **“set me up”**, follow this checklist. It works from the workspace folder or from inside `readme/`.
 
-1. Treat `readme/` as the workspace guide repository, not a project.
-2. List the other top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs.
-3. If no project repositories are present, ask the user for their URLs. Do not invent repository names or URLs.
-4. For each project repository, read its `README.md`, `AGENTS.md`, and any setup documentation.
-5. Follow that repository's own setup requirements in the order its docs specify. Do not assume a language, framework, package manager, service, port, or command that the repository does not document.
+1. Treat `readme/` as the workspace guide repository, not a project. If the current directory is `readme/` or inside it, use the directory that contains `readme/` as the workspace folder.
+2. List the top-level directories in the workspace folder, ignoring hidden entries. Treat a directory as a project repository only if it has its own Git history or project docs. Ask the user which repositories to set up. Accept one repository, a list, or a mix of existing directories and new repository URLs. Include an "all existing" option. If the user already named repositories, use that list. Clone new repositories beside `readme/`, never inside it. Do not invent repository names or URLs.
+3. For each selected repository, read its `README.md`, `AGENTS.md`, and any setup documentation.
+4. Follow that repository's own setup requirements in the order its docs specify. Do not assume a language, framework, package manager, service, port, or command that the repository does not document.
+5. Capture evidence after setup. For a UI, take a screenshot of the running app. For an API or CLI, capture the command or request and its output. Follow the Evidence section in `CONVENTIONS.md`. Save the evidence outside `readme/` and outside the project's tracked files unless the project documents an evidence path. Include the path or link in the report.
 6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
    - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
    - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
    - Record every deviation from the standard, or state that there are none.
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
-   - Check the project baseline in `CONVENTIONS.md` and report missing files.
+   - Check the project baseline in `CONVENTIONS.md` and report missing items.
    - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless the user asks.
-7. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
-8. Check that the pstack mode is available in the current harness. If it is not, report the install command from `README.md` and stop that part.
-9. If a step requires the user's action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell the user exactly what is needed.
-10. Do not run project commands from `readme/` or the workspace root.
-11. Report back per repository: what was set up, which integration edits were made and which are still missing, what still needs the user, and how to run it.
+7. If the user asks for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise leave the edits uncommitted.
+8. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
+9. Check that the pstack mode is available in the current harness. If it is not, report the install command from `README.md` and stop that part.
+10. If a step requires the user's action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell the user exactly what is needed.
+11. Do not run project commands from `readme/` or the workspace root.
+12. Report back per repository: what was set up, the evidence path or link, which integration edits were made and which are still missing, what still needs the user, and how to run it.
 
 If a project repository has no setup instructions, say so and ask the user how to proceed.
 
