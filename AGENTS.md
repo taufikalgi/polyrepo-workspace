@@ -34,12 +34,14 @@ If a project repository has no setup instructions, say so and ask the user how t
 - Install only the adapter for the current harness; see `README.md`. Do not install multiple pstack copies in one harness.
 - If the harness has no pstack adapter, follow the same principles and verification manually and say so.
 - Follow pstack's verification, principles, and commit discipline.
+- Follow `CONVENTIONS.md` for issues, branches, commits, pull requests, review, releases, and cross-repository changes.
+- Each project `AGENTS.md` links to `../readme/CONVENTIONS.md` and records its stack, commands, local skills, risky paths, and any deviation from the shared process. Project skills live in the project repository.
 - Do not vendor pstack into this repository.
 
 ## Rules
 
 - The workspace folder is not a Git repository. Do not run `git init` there.
-- This repository (`readme/`) only contains `README.md`, `AGENTS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
+- This repository (`readme/`) only contains `README.md`, `AGENTS.md`, `CONVENTIONS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
 - Keep commits small and focused. Do not mix unrelated changes or repositories.
 - Keep this repository project-agnostic. Never add repository names, stack names, ports, service names, setup commands, or project-specific notes.
 - Never add project code, environment files, scripts, configuration, migrations, or deployment manifests to this repository.
@@ -56,7 +58,8 @@ If a project repository has no setup instructions, say so and ask the user how t
 
 ## Future development
 
-- Follow the workflow documented in `README.md`.
+- Follow the workflow documented in `README.md` and `CONVENTIONS.md`.
+- Update `README.md`, `AGENTS.md`, and `CONVENTIONS.md` together when the file set or the rules change.
 - Follow each project repository's own `AGENTS.md` for architecture, tests, and deployment.
 - Keep cross-repository contract changes in the owning repositories, in the order their docs specify.
 - Do not put cross-repository assumptions in this repository.

@@ -11,6 +11,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 - [Magic word: “set me up”](#magic-word-set-me-up)
 - [Agent standard](#agent-standard)
   - [Using pstack](#using-pstack)
+- [Workspace conventions](#workspace-conventions)
 - [Repository files](#repository-files)
 - [Adding repositories](#adding-repositories)
 - [Running and developing](#running-and-developing)
@@ -38,7 +39,7 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 | Path | Git repository | Purpose |
 |---|---|---|
 | `<workspace>/` | No | Plain folder that only groups the repositories. Never run `git init` here. |
-| `<workspace>/readme/` | Yes | This guide, agent instructions, license, and shared deployment runbook. |
+| `<workspace>/readme/` | Yes | This guide, agent instructions, shared conventions, license, and shared deployment runbook. |
 | `<workspace>/<project>/` | Yes | A project repository with its own docs, stack, and commands. |
 
 ## Create a workspace
@@ -117,14 +118,21 @@ Users do not need to learn every skill. Install it once, run setup once, then st
 
 Each project repository's own `AGENTS.md` still owns its stack, setup, tests, and deployment requirements.
 
+## Workspace conventions
+
+[`CONVENTIONS.md`](./CONVENTIONS.md) defines the default process for every project in the workspace. It covers issues, branches, commits, pull requests, review, quality gates, releases, cross-repository changes, and agent skills.
+
+A project follows these rules unless its own `AGENTS.md` records a deviation and the reason. Project repositories link to `CONVENTIONS.md`; they do not copy it.
+
 ## Repository files
 
-Only five files are tracked in `readme/`:
+Only six files are tracked in `readme/`:
 
 | File | Purpose |
 |---|---|
 | `README.md` | This guide. |
 | `AGENTS.md` | Agent instructions, including the “set me up” checklist. |
+| `CONVENTIONS.md` | Shared development process for every project. |
 | `.gitignore` | Ignores local files and OS noise. |
 | `LICENSE` | MIT license. |
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
@@ -158,14 +166,14 @@ Do not run project commands from the workspace root or from `readme/`.
 
 1. Pick the repository that owns the change.
 2. Read that repository's `README.md` and `AGENTS.md`.
-3. Create a branch inside that repository.
+3. Create a branch inside that repository following [`CONVENTIONS.md`](./CONVENTIONS.md).
 4. Develop, run, and test from that repository.
-5. Commit and push that repository independently.
+5. Commit, push, and open a pull request in that repository following the same conventions.
 
 ### Cross-repository changes
 
-- Follow the contracts and documentation owned by the repositories.
-- Update the owning repository first, then its dependents, in the order their docs specify.
+- Follow [`CONVENTIONS.md`](./CONVENTIONS.md) for the rollout order and compatibility rules.
+- The owning repository defines the contract and its documentation.
 - Do not add cross-repository assumptions to `readme/`.
 
 ### Adding or removing a repository
@@ -188,7 +196,7 @@ cd <workspace>
 git clone <workspace-repository-url> readme
 ```
 
-There are no project-specific values to replace. Keep `readme/` to these five files unless the user explicitly asks for more.
+There are no project-specific values to replace. Keep `readme/` to these six files unless the user explicitly asks for more.
 
 ## Deployment
 
@@ -200,7 +208,7 @@ See the shared [deployment runbook](./DEPLOYMENT.md) for the Dokploy topology, i
 
 - The workspace folder is not a Git repository. Never run `git init` there.
 - `readme/` is the workspace guide repository. Keep it project-agnostic: no repository names, stack names, ports, service names, or setup commands.
-- `readme/` contains only this guide, `AGENTS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
+- `readme/` contains only this guide, `AGENTS.md`, `CONVENTIONS.md`, `.gitignore`, `LICENSE`, and `DEPLOYMENT.md`.
 - Do not add project code, environment files, scripts, configuration, or deployment manifests to `readme/`.
 - Each project repository is independent. Commit, push, test, run, and deploy it from its own directory.
 - Do not add project repositories or local files to `readme/`.
