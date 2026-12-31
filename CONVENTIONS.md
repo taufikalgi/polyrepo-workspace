@@ -38,6 +38,16 @@ The workspace guide provides optional setup scripts and a doctor. The setup scri
 
 Scripts stay workspace-level and stack-agnostic. They must work on Linux, macOS, and Windows PowerShell. Keep the shell and PowerShell behavior in sync. Project setup stays in the project repository.
 
+## Session start
+
+At the start of every new session, update the guide and every project repository before other work.
+
+- Fetch remotes for the guide and every project repository.
+- If a repository is on `main` and its worktree is clean, fast-forward with `git pull --ff-only`.
+- Leave dirty worktrees, other branches, and diverged branches unchanged. Report them with the reason.
+- Run the doctor from the guide with `--fetch` (`-Fetch` in PowerShell) and report every MISSING or OUTDATED result.
+- Never discard local work, force-push, or merge branches to make a repository clean.
+
 ## Issues
 
 - Open an issue before non-trivial work. A typo, a dependency bump, or a one-line fix can skip the issue.
@@ -59,23 +69,25 @@ Scripts stay workspace-level and stack-agnostic. They must work on Linux, macOS,
 
 ## Commits
 
-Use Conventional Commits 1.0.0.
+Use Conventional Commits 1.0.0 with a single-line message.
 
 ```text
-<type>(<scope>): <subject>
+<type>(<scope>): <short task description>
+```
 
-<body>
+For example:
 
-<footer>
+```text
+fix(auth): redirect on expired session
 ```
 
 - `type` is `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`.
 - `scope` is optional. Name the area, such as `auth` or `api`.
-- `subject` is imperative, lowercase, and has no trailing period. Keep it under 72 characters.
-- `body` explains why the change exists. Wrap it at 72 characters.
-- A breaking change uses `!` after the type or scope and a `BREAKING CHANGE:` footer. The footer states what breaks and how to migrate.
+- Write the subject in the imperative mood, lowercase, and without a trailing period. Keep the full message under 72 characters.
+- Do not add a body or footer. Put details, context, and breaking changes in the issue or pull request description.
+- A breaking change adds `!` after the type or scope. State what breaks and how to migrate in the issue or pull request description.
 - One commit carries one logical change. Do not mix formatting, refactoring, and behavior.
-- The squash commit on `main` uses the pull request title, so the title must be a valid commit subject.
+- The squash commit on `main` uses the pull request title, so the title must be a valid commit subject in the same format.
 - Do not rewrite history that other people have based work on.
 
 ## Pull requests
@@ -118,6 +130,15 @@ A change is done when all of these are true:
 - New critical paths have logs, metrics, or alerts.
 - Dependency changes pass the security and license checks the project has.
 - The deployment runbook changes when the deploy steps change.
+
+## Implementation notes and plans
+
+- A project may keep implementation notes and future plans in `impldocs/` at the repository root following [`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md). This standard is optional and not part of the project baseline.
+- Use a note for non-trivial work that has a decision worth keeping or more than one step. Skip it for small fixes and routine changes.
+- Keep one note per initiative with status `planned`, `in progress`, `done`, or `dropped`. Start it as a plan and finish it as the implementation record.
+- Link the issue and pull request. Track priority and ownership in issues, not in the note.
+- Update the note in the same pull request as the change. A `done` note has no open checklist items.
+- A project that adopts `impldocs/` links its index from `README.md` and records the adoption in `AGENTS.md`.
 
 ## Releases
 

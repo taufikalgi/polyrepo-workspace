@@ -162,7 +162,7 @@ if ($guideName -eq 'readme') {
     Write-Check -Status 'MISSING' -Required 'yes' -Label ("directory basename is `"{0}`", not `"readme`"" -f $guideName) -Fix 'rename the guide directory to readme'
 }
 
-foreach ($file in @('README.md', 'AGENTS.md', 'CONVENTIONS.md', 'DEPLOYMENT.md', 'LICENSE', '.gitignore', 'setup.sh', 'setup.ps1', 'doctor.sh', 'doctor.ps1')) {
+foreach ($file in @('README.md', 'AGENTS.md', 'CONVENTIONS.md', 'DEPLOYMENT.md', 'IMPLEMENTATION_NOTES.md', 'LICENSE', '.gitignore', 'setup.sh', 'setup.ps1', 'doctor.sh', 'doctor.ps1')) {
     if (Test-Path -LiteralPath (Join-Path $Guide $file) -PathType Leaf) {
         Write-Check -Status 'OK' -Required 'yes' -Label ("required file {0}" -f $file)
     } else {
