@@ -272,10 +272,23 @@ foreach ($project in $projectDirs) {
     Write-Host ''
     Write-Host ("Project: {0}" -f $name)
 
-    if (Test-Path -LiteralPath (Join-Path $project 'README.md') -PathType Leaf) {
+    $readmePath = Join-Path $project 'README.md'
+    if (Test-Path -LiteralPath $readmePath -PathType Leaf) {
         Write-Check -Status 'OK' -Required 'yes' -Label ("{0} README.md exists" -f $name)
     } else {
         Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} README.md is missing" -f $name) -Fix ("restore README.md in {0}" -f $project)
+    }
+
+    if ((Test-Path -LiteralPath $readmePath -PathType Leaf) -and (Select-String -LiteralPath $readmePath -Pattern 'impldocs/README.md' -SimpleMatch -Quiet)) {
+        Write-Check -Status 'OK' -Required 'yes' -Label ("{0} README.md links impldocs/README.md" -f $name)
+    } else {
+        Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} README.md does not link impldocs/README.md" -f $name) -Fix 'link impldocs/README.md from README.md and run the set-me-up checklist'
+    }
+
+    if (Test-Path -LiteralPath (Join-Path $project 'impldocs/README.md') -PathType Leaf) {
+        Write-Check -Status 'OK' -Required 'yes' -Label ("{0} impldocs/README.md exists" -f $name)
+    } else {
+        Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} impldocs/README.md is missing" -f $name) -Fix 'create impldocs/README.md from ../readme/IMPLEMENTATION_NOTES.md and run the set-me-up checklist'
     }
 
     $agentsPath = Join-Path $project 'AGENTS.md'
@@ -298,6 +311,21 @@ foreach ($project in $projectDirs) {
         }
     } else {
         Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} AGENTS.md does not link ../readme/CONVENTIONS.md" -f $name) -Fix 'add ../readme/CONVENTIONS.md to AGENTS.md and run the set-me-up checklist'
+    }
+
+    $guideNotes = Join-Path (Join-Path $WorkspaceRoot 'readme') 'IMPLEMENTATION_NOTES.md'
+    $hasNotesLink = $false
+    if (Test-Path -LiteralPath $agentsPath -PathType Leaf) {
+        $hasNotesLink = Select-String -LiteralPath $agentsPath -Pattern '../readme/IMPLEMENTATION_NOTES.md' -SimpleMatch -Quiet
+    }
+    if ($hasNotesLink) {
+        if (Test-Path -LiteralPath $guideNotes -PathType Leaf) {
+            Write-Check -Status 'OK' -Required 'yes' -Label ("{0} AGENTS.md links ../readme/IMPLEMENTATION_NOTES.md" -f $name)
+        } else {
+            Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} AGENTS.md links ../readme/IMPLEMENTATION_NOTES.md but the target is missing" -f $name) -Fix 'update the link to ../readme/IMPLEMENTATION_NOTES.md'
+        }
+    } else {
+        Write-Check -Status 'MISSING' -Required 'yes' -Label ("{0} AGENTS.md does not link ../readme/IMPLEMENTATION_NOTES.md" -f $name) -Fix 'add ../readme/IMPLEMENTATION_NOTES.md and the implementation note rule to AGENTS.md and run the set-me-up checklist'
     }
 
     if (Test-Path -LiteralPath (Join-Path $project '.env.example') -PathType Leaf) {
@@ -353,10 +381,10 @@ Write-Host 'Manual checks:'
 Write-Host '  [ ] Repository host: protect main, require CI, require one approval, use squash merges, enable secret scanning and dependency alerts (see CONVENTIONS.md).'
 Write-Host '  [ ] pstack adapter: installed for the current harness (see README.md).'
 if ($projectDirs.Count -eq 0) {
-    Write-Host '  [ ] Project AGENTS.md: review stack, commands, local skills, verification, risky paths, and deviations by hand.'
+    Write-Host '  [ ] Project AGENTS.md: review stack, commands, local skills, verification, risky paths, deviations, and implementation notes by hand.'
 } else {
     foreach ($project in $projectDirs) {
-        Write-Host ("  [ ] {0}/AGENTS.md: review stack, commands, local skills, verification, risky paths, and deviations by hand." -f (Split-Path -Leaf $project))
+        Write-Host ("  [ ] {0}/AGENTS.md: review stack, commands, local skills, verification, risky paths, deviations, and implementation notes by hand." -f (Split-Path -Leaf $project))
     }
 }
 

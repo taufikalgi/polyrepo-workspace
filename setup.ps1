@@ -81,16 +81,32 @@ function Write-Audit {
 
     $agentsPath = Join-Path $Dir 'AGENTS.md'
     if (Test-Path -LiteralPath $agentsPath) {
+        $agents = 'yes'
         if (Select-String -LiteralPath $agentsPath -Pattern 'CONVENTIONS.md' -SimpleMatch -Quiet) {
-            $agents = 'yes (links CONVENTIONS.md)'
+            $agents = "$agents (links CONVENTIONS.md)"
         } else {
-            $agents = 'yes (no CONVENTIONS.md link)'
+            $agents = "$agents (no CONVENTIONS.md link)"
+        }
+        if (Select-String -LiteralPath $agentsPath -Pattern 'IMPLEMENTATION_NOTES.md' -SimpleMatch -Quiet) {
+            $agents = "$agents (links IMPLEMENTATION_NOTES.md)"
+        } else {
+            $agents = "$agents (no IMPLEMENTATION_NOTES.md link)"
         }
     } else {
         $agents = 'missing'
     }
 
-    if (Test-Path -LiteralPath (Join-Path $Dir 'README.md')) { $readme = 'yes' } else { $readme = 'missing' }
+    $readmePath = Join-Path $Dir 'README.md'
+    if (Test-Path -LiteralPath $readmePath) {
+        if (Select-String -LiteralPath $readmePath -Pattern 'impldocs/README.md' -SimpleMatch -Quiet) {
+            $readme = 'yes (links impldocs/README.md)'
+        } else {
+            $readme = 'yes (no impldocs/README.md link)'
+        }
+    } else {
+        $readme = 'missing'
+    }
+    if (Test-Path -LiteralPath (Join-Path $Dir 'impldocs/README.md')) { $impldocs = 'yes' } else { $impldocs = 'missing' }
     if (Test-Path -LiteralPath (Join-Path $Dir '.env.example')) { $envfile = 'yes' } else { $envfile = 'missing' }
 
     $hasCi = (Test-Path -LiteralPath (Join-Path $Dir '.github/workflows')) -or (Test-Path -LiteralPath (Join-Path $Dir '.gitlab-ci.yml'))
@@ -102,6 +118,7 @@ function Write-Audit {
     Write-Host ("    origin: {0}" -f $origin)
     Write-Host ("    AGENTS.md: {0}" -f $agents)
     Write-Host ("    README.md: {0}" -f $readme)
+    Write-Host ("    impldocs: {0}" -f $impldocs)
     Write-Host ("    .env.example: {0}" -f $envfile)
     Write-Host ("    CI: {0}" -f $ci)
 }
@@ -253,7 +270,7 @@ Write-Host ''
 Write-Host 'Next steps:'
 Write-Host "  1. Read each project's README.md and AGENTS.md before running anything."
 Write-Host "  2. Run each project's own setup from its own directory."
-Write-Host '  3. In each AGENTS.md, add the link to ../readme/CONVENTIONS.md and any fields the baseline requires.'
+Write-Host '  3. In each AGENTS.md, add links to ../readme/CONVENTIONS.md and ../readme/IMPLEMENTATION_NOTES.md, adopt impldocs/, and add any fields the baseline requires.'
 Write-Host "  4. Capture evidence with the project's own tool, or with this guide's helper:"
 Write-Host '       npm run screenshot -- <url> <output.png>'
 Write-Host '  5. Use the "set me up" agent checklist in README.md to finish the audit.'

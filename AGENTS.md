@@ -35,6 +35,7 @@ When the user says **“set me up”**, follow this checklist. It works from the
 6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
    - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
    - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
+   - Adopt the implementation notes standard. Create `impldocs/README.md` from the template in `../readme/IMPLEMENTATION_NOTES.md` when it is missing. Link `impldocs/README.md` from the project `README.md`. Link `../readme/IMPLEMENTATION_NOTES.md` from the project `AGENTS.md` and state that non-trivial changes update their note in the same branch and pull request. Remove any deviation that says `impldocs/` is not adopted.
    - Record every deviation from the standard, or state that there are none.
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
    - Check the project baseline in `CONVENTIONS.md` and report missing items.
@@ -58,7 +59,7 @@ If a project repository has no setup instructions, say so and ask the user how t
 - Follow pstack's verification, principles, and commit discipline.
 - Follow `CONVENTIONS.md` for issues, branches, commits, pull requests, review, releases, and cross-repository changes.
 - Each project `AGENTS.md` links to `../readme/CONVENTIONS.md` and records its stack, commands, local skills, risky paths, and any deviation from the shared process. Project skills live in the project repository.
-- Projects that adopt the optional implementation notes standard follow `IMPLEMENTATION_NOTES.md`, link `impldocs/README.md` from `README.md`, and record the adoption in `AGENTS.md`.
+- Every project follows `IMPLEMENTATION_NOTES.md`, keeps `impldocs/README.md`, links the index from `README.md`, and links `../readme/IMPLEMENTATION_NOTES.md` from `AGENTS.md` with the note rule. The instructions live in Git, so every harness follows the same files.
 - Do not vendor pstack into this repository.
 
 ## Rules

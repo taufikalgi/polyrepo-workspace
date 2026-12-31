@@ -66,16 +66,31 @@ audit_repo() {
   [ -n "$origin" ] || origin="none"
 
   if [ -f "$dir/AGENTS.md" ]; then
+    agents="yes"
     if grep -q 'CONVENTIONS.md' "$dir/AGENTS.md" 2>/dev/null; then
-      agents="yes (links CONVENTIONS.md)"
+      agents="$agents (links CONVENTIONS.md)"
     else
-      agents="yes (no CONVENTIONS.md link)"
+      agents="$agents (no CONVENTIONS.md link)"
+    fi
+    if grep -q 'IMPLEMENTATION_NOTES.md' "$dir/AGENTS.md" 2>/dev/null; then
+      agents="$agents (links IMPLEMENTATION_NOTES.md)"
+    else
+      agents="$agents (no IMPLEMENTATION_NOTES.md link)"
     fi
   else
     agents="missing"
   fi
 
-  if [ -f "$dir/README.md" ]; then readme="yes"; else readme="missing"; fi
+  if [ -f "$dir/README.md" ]; then
+    if grep -q 'impldocs/README.md' "$dir/README.md" 2>/dev/null; then
+      readme="yes (links impldocs/README.md)"
+    else
+      readme="yes (no impldocs/README.md link)"
+    fi
+  else
+    readme="missing"
+  fi
+  if [ -f "$dir/impldocs/README.md" ]; then impldocs="yes"; else impldocs="missing"; fi
   if [ -f "$dir/.env.example" ]; then envfile="yes"; else envfile="missing"; fi
 
   if [ -d "$dir/.github/workflows" ] || [ -f "$dir/.gitlab-ci.yml" ]; then
@@ -90,6 +105,7 @@ audit_repo() {
   printf '    origin: %s\n' "$origin"
   printf '    AGENTS.md: %s\n' "$agents"
   printf '    README.md: %s\n' "$readme"
+  printf '    impldocs: %s\n' "$impldocs"
   printf '    .env.example: %s\n' "$envfile"
   printf '    CI: %s\n' "$ci"
 }
@@ -223,7 +239,7 @@ cat <<'NEXT'
 Next steps:
   1. Read each project's README.md and AGENTS.md before running anything.
   2. Run each project's own setup from its own directory.
-  3. In each AGENTS.md, add the link to ../readme/CONVENTIONS.md and any fields the baseline requires.
+  3. In each AGENTS.md, add links to ../readme/CONVENTIONS.md and ../readme/IMPLEMENTATION_NOTES.md, adopt impldocs/, and add any fields the baseline requires.
   4. Capture evidence with the project's own tool, or with this guide's helper:
        npm run screenshot -- <url> <output.png>
   5. Use the "set me up" agent checklist in README.md to finish the audit.

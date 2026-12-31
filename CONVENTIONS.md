@@ -8,12 +8,13 @@ Projects link to this file. They do not copy it. A project `AGENTS.md` points to
 
 ## Project baseline
 
-Every project repository has these files. If one does not apply, `AGENTS.md` says why.
+Every project repository has these files. If one does not apply, `AGENTS.md` says why. The `impldocs/` standard is required for every project and has no opt-out.
 
 | Item | Purpose |
 |---|---|
 | `README.md` | What the project does, how to run it, and where the deeper docs live. |
 | `AGENTS.md` | Stack, commands, local skills, risky paths, and deviations from this file. |
+| `impldocs/README.md` | Implementation notes and plans index. Required for every project. |
 | `.env.example` | Configuration names with fake values. Never real secrets. |
 | CI workflow | The required checks for every pull request. |
 | Deployment docs | Required when the project deploys. Link the shared runbook. |
@@ -126,6 +127,7 @@ A change is done when all of these are true:
 - You verified the change on the surface users touch, not only by compiling. Name the command, request, or flow and its result in the pull request.
 - The diff has no secrets, credentials, customer data, debug output, or commented-out code.
 - Docs change with behavior, configuration, commands, or contracts.
+- Non-trivial changes add or update an `impldocs/<slug>.md` note and its index entry in the same pull request.
 - A database migration works with the previous release and has a rollback path. Use expand and contract.
 - New critical paths have logs, metrics, or alerts.
 - Dependency changes pass the security and license checks the project has.
@@ -133,12 +135,13 @@ A change is done when all of these are true:
 
 ## Implementation notes and plans
 
-- A project may keep implementation notes and future plans in `impldocs/` at the repository root following [`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md). This standard is optional and not part of the project baseline.
-- Use a note for non-trivial work that has a decision worth keeping or more than one step. Skip it for small fixes and routine changes.
+- Every project keeps implementation notes and future plans in `impldocs/` at the repository root following [`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md). This standard is part of the project baseline.
+- Use a note for non-trivial work that has a decision worth keeping or more than one step. Skip it for a typo, a small fix, or a routine dependency bump.
 - Keep one note per initiative with status `planned`, `in progress`, `done`, or `dropped`. Start it as a plan and finish it as the implementation record.
 - Link the issue and pull request. Track priority and ownership in issues, not in the note.
-- Update the note in the same pull request as the change. A `done` note has no open checklist items.
-- A project that adopts `impldocs/` links its index from `README.md` and records the adoption in `AGENTS.md`.
+- Update the note and the `impldocs/README.md` index in the same pull request as the change. A `done` note has no open checklist items.
+- Link `impldocs/README.md` from the project `README.md` and link `../readme/IMPLEMENTATION_NOTES.md` from the project `AGENTS.md`. State in the project `AGENTS.md` that non-trivial changes update their note in the same branch and pull request.
+- The note lives in Git with the code. Local and remote agents read the same project files, not chat history or personal agent memory.
 
 ## Releases
 
@@ -169,7 +172,8 @@ A change is done when all of these are true:
   - the install, run, test, lint, typecheck, build, and deploy commands, with the directory to run each from;
   - the local skills and their paths;
   - the verification the project expects, such as test commands, health checks, or screenshots;
-  - risky paths, data, and operations.
+  - risky paths, data, and operations;
+  - the link to `../readme/IMPLEMENTATION_NOTES.md` and the rule that non-trivial changes update their `impldocs/` note in the same branch and pull request.
 - If a command or step is missing, the agent stops and asks. It does not invent one.
 - Project-specific skills live in the project repository and version with it. This repository holds the shared process and the pstack install guidance only.
 - A skill states when to use it, the steps, the verification, and the failure modes. Keep secrets, credentials, and customer data out of skills.

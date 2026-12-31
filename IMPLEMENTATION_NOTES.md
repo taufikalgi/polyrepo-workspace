@@ -1,6 +1,6 @@
 # Implementation notes and plans
 
-An optional standard for project repositories to record implementation decisions and future plans in `impldocs/`. This guide owns the standard. Projects that adopt it link to this file and copy the templates.
+A required standard for every project repository to record implementation decisions and future plans in `impldocs/`. This guide owns the standard. Projects follow this file from the workspace guide instead of copying the rules, and they copy the templates.
 
 ## When to use it
 
@@ -57,7 +57,13 @@ Each note has one status in its header:
 - Move remaining work to issues and link them under Follow-ups. A `done` note has no open checklist items.
 - Update the status when work changes. Mark a note `dropped` with the reason instead of leaving a stale plan.
 - Keep secrets, credentials, and customer data out of notes.
-- Link `impldocs/README.md` from the project `README.md` in the section that lists deeper docs. Record the adoption in `AGENTS.md`.
+- Link `impldocs/README.md` from the project `README.md` in the section that lists deeper docs. Link `../readme/IMPLEMENTATION_NOTES.md` from the project `AGENTS.md`, and state there that non-trivial changes update their note in the same branch and pull request.
+
+## Harness independence
+
+- These instructions live in Git with the code. Any agent, local or remote, follows the same project `AGENTS.md` and workspace guide files.
+- Write the note to the branch and pull request that carries the change. Do not keep the only copy in chat history, agent memory, or a personal workspace file.
+- Pull the latest default branch before work. When two agents work at the same time, use separate branches and pull requests.
 
 ## Note template
 
