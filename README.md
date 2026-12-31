@@ -147,6 +147,7 @@ This is the instruction it must follow, not a script:
 6. Integrate the workspace standard from `CONVENTIONS.md` in each project:
    - Link the workspace guide's `CONVENTIONS.md` from the project's `AGENTS.md` (normally `../readme/CONVENTIONS.md`). Add missing fields without replacing the project's existing rules.
    - Add the fields that `CONVENTIONS.md` requires, using only facts the repository documents.
+   - Adopt the implementation notes standard. Create `impldocs/README.md` from the template in `../readme/IMPLEMENTATION_NOTES.md` when it is missing. Link `impldocs/README.md` from the project `README.md`. Link `../readme/IMPLEMENTATION_NOTES.md` from the project `AGENTS.md` and state that non-trivial changes update their note in the same branch and pull request. Remove any deviation that says `impldocs/` is not adopted.
    - Record every deviation from the standard, or state that there are none.
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
    - Check the project baseline in `CONVENTIONS.md` and report missing items.
@@ -167,7 +168,7 @@ This is the instruction it must follow, not a script:
 
 There is no workspace setup script. Setup belongs to each project repository, and the agent performs the integration from this checklist.
 
-If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md`, follow its setup section, capture evidence, and add the link and fields required by `CONVENTIONS.md`.
+If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md`, follow its setup section, capture evidence, and add the links, fields, and `impldocs/` files required by `CONVENTIONS.md`.
 
 ## Session start
 
@@ -222,9 +223,9 @@ Say **“set me up”** to integrate the link, the project fields, the baseline 
 
 ## Implementation notes and plans
 
-[`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md) defines an optional `impldocs/` standard for project repositories. It records implementation decisions and future plans, and it includes templates for one note per initiative and an index.
+[`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md) defines the required `impldocs/` standard for every project repository. It records implementation decisions and future plans, and it includes templates for one note per initiative and an index.
 
-It is not part of the project baseline. A project that adopts it links the index from its `README.md` and records the adoption in its `AGENTS.md`.
+Every project has `impldocs/README.md`, links it from its `README.md`, and links `../readme/IMPLEMENTATION_NOTES.md` from its `AGENTS.md`. The note lives in Git with the code, so local and remote agents follow the same rule. Non-trivial changes update the note and index in the same pull request. Say **“set me up”** to add this standard to a project.
 
 ## Repository files
 
@@ -238,7 +239,7 @@ The guide tracks these files:
 | `.gitignore` | Ignores local files, OS noise, and Node tooling. |
 | `LICENSE` | MIT license. |
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
-| `IMPLEMENTATION_NOTES.md` | Optional standard and templates for project implementation notes and future plans. |
+| `IMPLEMENTATION_NOTES.md` | Required standard and templates for project implementation notes and future plans. |
 | `setup.sh` | Setup helper for Linux and macOS. |
 | `setup.ps1` | Setup helper for Windows PowerShell. |
 | `doctor.sh` | Setup check for Linux and macOS. |

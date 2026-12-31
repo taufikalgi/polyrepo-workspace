@@ -235,6 +235,18 @@ for project in "${projects[@]}"; do
     record MISSING yes "$name README.md is missing" "restore README.md in $project"
   fi
 
+  if [ -f "$project/README.md" ] && grep -Fq 'impldocs/README.md' "$project/README.md"; then
+    record OK yes "$name README.md links impldocs/README.md"
+  else
+    record MISSING yes "$name README.md does not link impldocs/README.md" 'link impldocs/README.md from README.md and run the set-me-up checklist'
+  fi
+
+  if [ -f "$project/impldocs/README.md" ]; then
+    record OK yes "$name impldocs/README.md exists"
+  else
+    record MISSING yes "$name impldocs/README.md is missing" 'create impldocs/README.md from ../readme/IMPLEMENTATION_NOTES.md and run the set-me-up checklist'
+  fi
+
   agents_md="$project/AGENTS.md"
   if [ -f "$agents_md" ]; then
     record OK yes "$name AGENTS.md exists"
@@ -251,6 +263,17 @@ for project in "${projects[@]}"; do
     fi
   else
     record MISSING yes "$name AGENTS.md does not link ../readme/CONVENTIONS.md" 'add ../readme/CONVENTIONS.md to AGENTS.md and run the set-me-up checklist'
+  fi
+
+  guide_notes="$WORKSPACE_ROOT/readme/IMPLEMENTATION_NOTES.md"
+  if [ -f "$agents_md" ] && grep -Fq '../readme/IMPLEMENTATION_NOTES.md' "$agents_md"; then
+    if [ -f "$guide_notes" ]; then
+      record OK yes "$name AGENTS.md links ../readme/IMPLEMENTATION_NOTES.md"
+    else
+      record MISSING yes "$name AGENTS.md links ../readme/IMPLEMENTATION_NOTES.md but the target is missing" 'update the link to ../readme/IMPLEMENTATION_NOTES.md'
+    fi
+  else
+    record MISSING yes "$name AGENTS.md does not link ../readme/IMPLEMENTATION_NOTES.md" 'add ../readme/IMPLEMENTATION_NOTES.md and the implementation note rule to AGENTS.md and run the set-me-up checklist'
   fi
 
   if [ -f "$project/.env.example" ]; then
@@ -302,10 +325,10 @@ printf '\nManual checks:\n'
 printf '  [ ] Repository host: protect main, require CI, require one approval, use squash merges, enable secret scanning and dependency alerts (see CONVENTIONS.md).\n'
 printf '  [ ] pstack adapter: installed for the current harness (see README.md).\n'
 if [ "${#projects[@]}" -eq 0 ]; then
-  printf '  [ ] Project AGENTS.md: review stack, commands, local skills, verification, risky paths, and deviations by hand.\n'
+  printf '  [ ] Project AGENTS.md: review stack, commands, local skills, verification, risky paths, deviations, and implementation notes by hand.\n'
 else
   for project in "${projects[@]}"; do
-    printf '  [ ] %s/AGENTS.md: review stack, commands, local skills, verification, risky paths, and deviations by hand.\n' "$(basename "$project")"
+    printf '  [ ] %s/AGENTS.md: review stack, commands, local skills, verification, risky paths, deviations, and implementation notes by hand.\n' "$(basename "$project")"
   done
 fi
 
