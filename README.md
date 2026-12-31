@@ -150,9 +150,8 @@ This is the instruction it must follow, not a script:
    - Record every deviation from the standard, or state that there are none.
    - If the project has no `AGENTS.md`, create one from its documented facts. Report any required field the repository does not document.
    - Check the project baseline in `CONVENTIONS.md` and report missing items.
-   - Leave these documentation edits uncommitted for review. Do not commit or push a project repository unless asked.
    - Run `doctor.sh` or `doctor.ps1` from `readme/` and include every MISSING or OUTDATED result in the report.
-7. If you ask for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise leave the edits uncommitted.
+7. If you ask for a pull request, create a branch in the project, commit the integration edits, open the pull request, and attach the evidence using the project's evidence workflow. Otherwise commit and push the integration edits on the project's current branch.
 8. Check the repository host against the baseline in `CONVENTIONS.md`. Report the current state and every gap. Do not change host settings without explicit approval.
 9. Check that the pstack mode is available in the current harness. If it is not, report the install command from the [Agent standard](#agent-standard) section and stop that part.
 10. If a step requires your action (accounts, secrets, hardware, external services, payments, or admin access), stop and tell you exactly what is needed.
