@@ -11,6 +11,18 @@ This repository (`readme/`) is the workspace guide, not a project. The workspace
 └── <project-b>/
 ```
 
+## Session start
+
+At the start of every new session, update the guide and every project repository before other work.
+
+1. List the guide repository and every project repository in the workspace folder.
+2. Fetch each repository.
+3. If a repository is on `main` and its worktree is clean, run `git pull --ff-only`.
+4. Leave any other repository unchanged and report it with the reason.
+5. Run `doctor.sh --fetch` or `doctor.ps1 -Fetch` from the guide and report every MISSING or OUTDATED result.
+
+Never discard local work, force-push, or merge branches to make a repository clean.
+
 ## Magic word
 
 When the user says **“set me up”**, follow this checklist. It works from the workspace folder or from inside `readme/`.
@@ -46,6 +58,7 @@ If a project repository has no setup instructions, say so and ask the user how t
 - Follow pstack's verification, principles, and commit discipline.
 - Follow `CONVENTIONS.md` for issues, branches, commits, pull requests, review, releases, and cross-repository changes.
 - Each project `AGENTS.md` links to `../readme/CONVENTIONS.md` and records its stack, commands, local skills, risky paths, and any deviation from the shared process. Project skills live in the project repository.
+- Projects that adopt the optional implementation notes standard follow `IMPLEMENTATION_NOTES.md`, link `impldocs/README.md` from `README.md`, and record the adoption in `AGENTS.md`.
 - Do not vendor pstack into this repository.
 
 ## Rules

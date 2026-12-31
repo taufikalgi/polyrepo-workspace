@@ -126,7 +126,7 @@ else
   record MISSING yes "directory basename is \"$guide_name\", not \"readme\"" 'rename the guide directory to readme'
 fi
 
-for file in README.md AGENTS.md CONVENTIONS.md DEPLOYMENT.md LICENSE .gitignore setup.sh setup.ps1 doctor.sh doctor.ps1; do
+for file in README.md AGENTS.md CONVENTIONS.md DEPLOYMENT.md IMPLEMENTATION_NOTES.md LICENSE .gitignore setup.sh setup.ps1 doctor.sh doctor.ps1; do
   if [ -f "$GUIDE/$file" ]; then
     record OK yes "required file $file"
   else

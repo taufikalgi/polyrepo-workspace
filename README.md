@@ -11,9 +11,11 @@ The workspace is a plain folder, not a Git repository. The workspace guide lives
 - [Setup scripts](#setup-scripts)
   - [Check your setup](#check-your-setup)
 - [Magic word: “set me up”](#magic-word-set-me-up)
+- [Session start](#session-start)
 - [Agent standard](#agent-standard)
   - [Using pstack](#using-pstack)
 - [Workspace conventions](#workspace-conventions)
+- [Implementation notes and plans](#implementation-notes-and-plans)
 - [Repository files](#repository-files)
 - [Adding repositories](#adding-repositories)
 - [Running and developing](#running-and-developing)
@@ -167,6 +169,18 @@ There is no workspace setup script. Setup belongs to each project repository, an
 
 If you are not using an agent, do the same manually: open each project repository's `README.md` and `AGENTS.md`, follow its setup section, capture evidence, and add the link and fields required by `CONVENTIONS.md`.
 
+## Session start
+
+At the start of every new session, update the guide and every project repository before other work.
+
+1. List the guide repository and every project repository in the workspace folder.
+2. Fetch each repository.
+3. If a repository is on `main` and its worktree is clean, run `git pull --ff-only`.
+4. Leave any other repository unchanged and report it with the reason.
+5. From the guide, run `./doctor.sh --fetch` or `.\doctor.ps1 -Fetch` and report every MISSING or OUTDATED result.
+
+Never discard local work, force-push, or merge branches to make a repository clean.
+
 ## Agent standard
 
 Non-trivial work uses **pstack**, Lauren Tan's engineering skill set. The workflow is the standard. Installation is specific to each developer's harness, so it stays outside the repos.
@@ -206,6 +220,12 @@ A project follows these rules unless its own `AGENTS.md` records a deviation and
 
 Say **“set me up”** to integrate the link, the project fields, the baseline check, and the evidence capture in each project. The setup scripts handle repository selection and the baseline audit. The doctor verifies the result and prints a fix for each gap. The checklist reports host settings and missing facts that need your action.
 
+## Implementation notes and plans
+
+[`IMPLEMENTATION_NOTES.md`](./IMPLEMENTATION_NOTES.md) defines an optional `impldocs/` standard for project repositories. It records implementation decisions and future plans, and it includes templates for one note per initiative and an index.
+
+It is not part of the project baseline. A project that adopts it links the index from its `README.md` and records the adoption in its `AGENTS.md`.
+
 ## Repository files
 
 The guide tracks these files:
@@ -218,6 +238,7 @@ The guide tracks these files:
 | `.gitignore` | Ignores local files, OS noise, and Node tooling. |
 | `LICENSE` | MIT license. |
 | `DEPLOYMENT.md` | Shared Dokploy deployment runbook. |
+| `IMPLEMENTATION_NOTES.md` | Optional standard and templates for project implementation notes and future plans. |
 | `setup.sh` | Setup helper for Linux and macOS. |
 | `setup.ps1` | Setup helper for Windows PowerShell. |
 | `doctor.sh` | Setup check for Linux and macOS. |
@@ -255,11 +276,12 @@ Do not run project commands from the workspace root or from `readme/`.
 
 ### Daily loop
 
-1. Pick the repository that owns the change.
-2. Read that repository's `README.md` and `AGENTS.md`.
-3. Create a branch inside that repository following [`CONVENTIONS.md`](./CONVENTIONS.md).
-4. Develop, run, and test from that repository.
-5. Commit, push, and open a pull request in that repository following the same conventions.
+1. Run the [session start](#session-start) update for the guide and every project repository.
+2. Pick the repository that owns the change.
+3. Read that repository's `README.md` and `AGENTS.md`.
+4. Create a branch inside that repository following [`CONVENTIONS.md`](./CONVENTIONS.md).
+5. Develop, run, and test from that repository.
+6. Commit, push, and open a pull request in that repository following the same conventions.
 
 ### Cross-repository changes
 
